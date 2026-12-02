@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de inscrição | Programa Trilhas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="pagina">
+    <section class="painel-formulario">
+      <div class="conteudo">
+        <header>
+          <h1>Formulário de inscrição</h1>
+          <p class="introducao">Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+        </header>
+
+        <form id="formInscricao" novalidate>
+          <h2>Informações do participante</h2>
+
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" placeholder="Digite seu nome completo">
+          </div>
+
+          <div class="campo">
+            <label for="nascimento">Data de nascimento</label>
+            <input id="nascimento" name="nascimento" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10">
+            <small class="erro" id="erroNascimento" aria-live="polite"></small>
+          </div>
+
+          <div class="campo">
+            <label for="cpf">CPF</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="14">
+            <small class="erro" id="erroCpf" aria-live="polite"></small>
+          </div>
+
+          <div class="campo">
+            <label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo">
+              <option value="">Selecione</option>
+              <option>Feminino</option>
+              <option>Masculino</option>
+              <option>Prefiro não informar</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="exemplo@email.com">
+            <small class="erro" id="erroEmail" aria-live="polite"></small>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" inputmode="numeric" placeholder="(99) 99999-9999" maxlength="15">
+            <small class="erro" id="erroTelefone" aria-live="polite"></small>
+          </div>
+
+          <label class="aceite">
+            <input type="checkbox" id="termos">
+            <span>Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>.</span>
+          </label>
+
+          <div class="botoes">
+            <button type="button" class="botao cancelar">Cancelar</button>
+            <button type="button" class="botao realizar">Realizar inscrição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="painel-imagem" aria-label="Ilustração sobre educação e tecnologia">
+      <img src="assets/imagem-trilhas.png" alt="Ilustração de uma pessoa sentada em frente a um computador, com elementos relacionados à educação e tecnologia ao redor.">
+    </aside>
+  </main>
+</body>
+</html>
