@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+
+:root {
+  --azul: #142da5;
+  --texto: #20233a;
+  --cinza: #777b8e;
+  --borda: #d8d9e2;
+  --laranja: #ed3d13;
+  --vermelho: #d93025;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  background: #f4f5f9;
+}
+
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(430px, 1fr) minmax(380px, 0.95fr);
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 8px 35px rgba(20, 30, 80, 0.08);
+}
+
+.painel-formulario { display: flex; justify-content: center; padding: 38px 7%; }
+.conteudo { width: 100%; max-width: 560px; }
+h1 { margin: 0 0 10px; font-size: clamp(25px, 2.5vw, 34px); color: #20233a; }
+.introducao { margin: 0 0 28px; color: #65697a; font-size: 14px; line-height: 1.5; }
+h2 { margin: 0 0 20px; font-size: 17px; }
+.campo { margin-bottom: 15px; }
+.campo label { display: block; margin-bottom: 7px; font-size: 13px; color: #414456; }
+.campo input, .campo select {
+  width: 100%; height: 43px; padding: 0 13px;
+  border: 1px solid var(--borda); border-radius: 5px;
+  background: #fff; color: var(--texto); font-size: 14px; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo input:focus, .campo select:focus { border-color: #6676d8; box-shadow: 0 0 0 3px rgba(102,118,216,.12); }
+.campo input.invalido { border: 1.5px solid var(--vermelho); }
+.erro { display: block; min-height: 0; margin-top: 4px; color: var(--vermelho); font-size: 12px; }
+.erro:empty { display: none; }
+.aceite { display: flex; align-items: flex-start; gap: 9px; margin: 20px 0 26px; font-size: 12px; line-height: 1.5; color: #565a6b; }
+.aceite input { margin: 2px 0 0; accent-color: var(--laranja); }
+a { color: var(--laranja); text-decoration: none; font-weight: 600; }
+.botoes { display: flex; justify-content: flex-end; gap: 12px; }
+.botao { min-height: 42px; padding: 0 22px; border-radius: 6px; font-size: 13px; cursor: default; }
+.cancelar { color: var(--laranja); background: #fff; border: 1px solid var(--laranja); }
+.realizar { color: #fff; background: var(--laranja); border: 1px solid var(--laranja); }
+.painel-imagem { min-height: 100vh; background: var(--azul); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.painel-imagem img { display: block; width: 100%; height: 100%; min-height: 100vh; object-fit: cover; }
+
+@media (max-width: 850px) {
+  .pagina { grid-template-columns: 1fr; }
+  .painel-formulario { padding: 32px 22px; }
+  .painel-imagem { min-height: auto; max-height: 430px; }
+  .painel-imagem img { min-height: 0; height: auto; object-fit: contain; }
+}
+
+@media (max-width: 480px) {
+  .painel-formulario { padding: 26px 18px; }
+  .botoes { justify-content: stretch; }
+  .botao { flex: 1; padding: 0 10px; }
+}
